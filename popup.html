@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QA Extension</title>
+    <style>
+        /* Modern, clean UI styling for the extension popup */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            width: 380px; 
+            margin: 0; 
+            padding: 16px; 
+            background: #f8fafc; 
+            color: #0f172a; 
+        }
+        h1 { 
+            font-size: 18px; 
+            margin-top: 0; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            border-bottom: 2px solid #e2e8f0; 
+            padding-bottom: 12px; 
+        }
+        .btn { 
+            width: 100%; 
+            padding: 10px; 
+            background: #3b82f6; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 14px; 
+            transition: background 0.2s; 
+            margin-bottom: 12px; 
+        }
+        .btn:hover { background: #2563eb; }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        
+        .btn-outline { 
+            background: transparent; 
+            color: #3b82f6; 
+            border: 1px solid #3b82f6; 
+        }
+        .btn-outline:hover { background: #eff6ff; }
+        
+        .responsive-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; 
+            gap: 8px; 
+            margin-bottom: 16px; 
+        }
+        .card { 
+            background: white; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 8px; 
+            padding: 12px; 
+            margin-bottom: 12px; 
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05); 
+        }
+        .card h2 { 
+            margin: 0 0 10px 0; 
+            font-size: 14px; 
+            color: #334155; 
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stat { 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 13px; 
+            margin-bottom: 6px; 
+            border-bottom: 1px dashed #e2e8f0; 
+            padding-bottom: 4px; 
+        }
+        .stat:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .stat.error { color: #ef4444; font-weight: 600; }
+        .stat.success { color: #10b981; }
+        
+        #results { display: none; margin-top: 16px; }
+        .loader { display: none; text-align: center; padding: 20px; font-size: 14px; color: #64748b; font-weight: 500; }
+        .notice { text-align:center; font-size: 12px; color: #64748b; margin-top: 12px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>🔍 QA Master Suite</h1>
+
+    <div class="card">
+        <h2>📱 Responsive / Alignment Test</h2>
+        <div class="responsive-grid">
+            <button class="btn btn-outline" id="btn-mobile">Mobile</button>
+            <button class="btn btn-outline" id="btn-tablet">Tablet</button>
+            <button class="btn btn-outline" id="btn-desktop">Desktop</button>
+        </div>
+    </div>
+
+    <button class="btn" id="btn-scan">🚀 Run Full Page Scan</button>
+
+    <div id="loader" class="loader">
+        Scanning design, links, text, and meta... <br><br>
+        <small>(This may take a few seconds)</small>
+    </div>
+
+    <div id="results">
+        <!-- Results dynamically injected here -->
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
